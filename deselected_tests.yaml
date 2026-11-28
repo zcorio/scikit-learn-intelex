@@ -477,6 +477,10 @@ deselected_tests:
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[long-42-True-cholesky]
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[42-long-True-cholesky]
 
+  # oneDAL's ridge solver handles singular systems without raising, so the
+  # cholesky->svd fallback never triggers and solver_ remains "cholesky"
+  - linear_model/tests/test_ridge.py::test_ridge_cholesky_singular_array_api
+
   # Fails due to numerical tolerances slightly outside scikit-learn's thresholds
   - linear_model/tests/test_ridge.py::test_solver_consistency[42-20-float32-0.1-cholesky-None]
 
