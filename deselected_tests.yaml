@@ -55,9 +55,6 @@ deselected_tests:
   - model_selection/tests/test_split.py::test_array_api_train_test_split[True-None-array_api_strict-device1-float32]
   - model_selection/tests/test_split.py::test_array_api_train_test_split[True-stratify1-array_api_strict-device1-float32]
   - model_selection/tests/test_split.py::test_array_api_train_test_split[False-None-array_api_strict-device1-float32]
-  - model_selection/tests/test_split.py::test_array_api_train_test_split[True-None-numpy.array_api-None-None]
-  - model_selection/tests/test_split.py::test_array_api_train_test_split[True-stratify1-numpy.array_api-None-None]
-  - model_selection/tests/test_split.py::test_array_api_train_test_split[False-None-numpy.array_api-None-None]
 
   # Ridge regression. Array API functionally supported for all solvers. Not raising error for non-svd solvers.
   - linear_model/tests/test_ridge.py::test_array_api_error_and_warnings_for_solver_parameter[array_api_strict]
@@ -189,10 +186,8 @@ deselected_tests:
 
   # scikit-learn expects an exception for sparse matrices with 64-bit integer indices,
   # scikit-learn-intelex works correctly with 64-bit integer indices
-  - tests/test_common.py::test_estimators[NuSVC()-check_estimator_sparse_data]
   - tests/test_common.py::test_estimators[NuSVC()-check_estimator_sparse_array]
   - tests/test_common.py::test_estimators[NuSVC()-check_estimator_sparse_matrix]
-  - utils/tests/test_estimator_checks.py::test_xfail_ignored_in_check_estimator
 
   # SVC._dual_coef_ is changing after fitting, but the result of prediction is still the same
   - svm/tests/test_svm.py::test_tweak_params
@@ -258,7 +253,6 @@ deselected_tests:
   # OOB scores in scikit-learn and oneDAL are different because of different random number generators
   - ensemble/tests/test_forest.py::test_forest_regressor_oob[True-X0-y0-0.7-array-ExtraTreesRegressor] >=1.3
   - ensemble/tests/test_forest.py::test_forest_regressor_oob[True-X0-y0-0.7-array-RandomForestRegressor] >=1.3
-  - ensemble/tests/test_forest.py::test_forest_regressor_oob[X0-y0-0.7-array-ExtraTreesRegressor]
   - ensemble/tests/test_forest.py::test_warm_start_oob
   - ensemble/tests/test_forest.py::test_distribution
 
@@ -284,10 +278,6 @@ deselected_tests:
   # for absolute error in this test) because of different implementations of PCA.
   # The results are also not stable.
   - decomposition/tests/test_incremental_pca.py::test_whitening
-
-  # The test fails because of changing of 'auto' strategy in PCA to improve performance.
-  # 'randomized' PCA expected, but 'full' is given.
-  - decomposition/tests/test_pca.py::test_pca_svd_solver_auto[data3-10-randomized]
 
   # Scikit-learn logistic regression predict depends from decision_function while d4p is not.
   # Assertion error in check_estimator (PoorScoreLogisticRegression())
@@ -319,9 +309,6 @@ deselected_tests:
   - ensemble/tests/test_voting.py::test_sample_weight >=1.4
   - svm/tests/test_svm.py::test_auto_weight >=1.4
   - tests/test_calibration.py::test_calibrated_classifier_cv_double_sample_weights_equivalence >=1
-  - tests/test_calibration.py::test_calibrated_classifier_cv_zeros_sample_weights_equivalence >=1.4
-  - tests/test_common.py::test_estimators[LogisticRegression()-check_sample_weights_invariance(kind=ones)] >=1.4
-  - tests/test_common.py::test_estimators[LogisticRegression()-check_sample_weights_invariance(kind=zeros)] >=1.4
   - tests/test_multioutput.py::test_classifier_chain_fit_and_predict_with_sparse_data >=1.4
 
   # There are not enough data to run onedal backend
@@ -338,25 +325,13 @@ deselected_tests:
   - cluster/tests/test_k_means.py::test_kmeans_elkan_results[42-1e-08-sparse
   - cluster/tests/test_k_means.py::test_kmeans_elkan_results[42-1e-100-sparse
   - cluster/tests/test_k_means.py::test_kmeans_elkan_results[42-0-sparse
-  - cluster/tests/test_k_means.py::test_kmeans_elkan_results[0.01-sparse
-  - cluster/tests/test_k_means.py::test_kmeans_elkan_results[1e-08-sparse
-  - cluster/tests/test_k_means.py::test_kmeans_elkan_results[1e-100-sparse
-  - cluster/tests/test_k_means.py::test_kmeans_elkan_results[0-sparse
   # Temporary deselections due to a bug in oneDAL, remove once the issue is fixed.
   # Probably can also removed the kmeans ones above once these are fixed.
   - cluster/tests/test_k_means.py::test_float_precision
   - cluster/tests/test_k_means.py::test_kmeans_relocated_clusters
-  - cluster/tests/test_kmeans.py::test_dense_vs_sparse[dims0-elkan-k-means++-None]
-  - cluster/tests/test_kmeans.py::test_dense_vs_sparse[dims1-full-k-means++-None]
-  - cluster/tests/test_kmeans.py::test_dense_vs_sparse[dims2-full-k-means++-None]
-  - cluster/tests/test_kmeans.py::test_dense_vs_sparse[dims2-elkan-k-means++-None]
 
   # Fails in stock scikit-learn: checks that data is modified in-place when not strictly required
   - linear_model/tests/test_base.py::test_inplace_data_preprocessing
-
-  # Parameter validation test dbscan only in sklearn 1.1, this is temporary deselected before update
-  # to CI parameters, as parameter validation is globally handled in sklearn version 1.2 onward
-  - cluster/tests/test_dbscan.py::test_dbscan_params_validation
 
   # Failing tests since sklearn 1.6
   - tests/test_common.py::test_estimators[CalibratedClassifierCV(cv=3,estimator=LogisticRegression(C=1))-check_sample_weight_equivalence_on_dense_data]
@@ -369,7 +344,6 @@ deselected_tests:
   - tests/test_common.py::test_estimators[LogisticRegression(max_iter=5)-check_sample_weight_equivalence_on_dense_data]
   - tests/test_common.py::test_estimators[LogisticRegression(max_iter=5,solver='newton-cg')-check_sample_weight_equivalence_on_dense_data]
   - tests/test_common.py::test_estimators[NuSVC()-check_class_weight_classifiers]
-  - tests/test_common.py::test_estimators[CalibratedClassifierCV(estimator=LogisticRegression(C=1))-check_sample_weights_invariance(kind=ones)]
 
   # Logistic regression is not expected to give exact matches due to small differences in numerical tolerances
   - linear_model/tests/test_logistic.py::test_multinomial_binary_probabilities
@@ -482,12 +456,7 @@ deselected_tests:
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized[wide-42-True-cholesky]
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[wide-42-True-cholesky]
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_vstacked_X[wide-42-True-cholesky]
-  # Note: the parameters for these tests vary over scikit-learn versions
-  - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized[42-wide-True-cholesky]
-  - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[42-wide-True-cholesky]
-  - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_vstacked_X[42-wide-True-cholesky]
   - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[long-42-True-cholesky]
-  - linear_model/tests/test_ridge.py::test_ridge_regression_unpenalized_hstacked_X[42-long-True-cholesky]
 
   # Fails due to numerical tolerances slightly outside scikit-learn's thresholds
   - linear_model/tests/test_ridge.py::test_solver_consistency[42-20-float32-0.1-cholesky-None]
@@ -527,13 +496,11 @@ deselected_tests:
   # sklearn versions are accepted, but this should be a condition like 'skip if numpy<2.2'
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=2,svd_solver='full')-check_array_api_input_and_values-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=2,svd_solver='full',whiten=True)-check_array_api_input_and_values-array_api_strict <1.8
-  - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=0.1,svd_solver='full')-check_array_api_input_and_values-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=0.1,svd_solver='full',whiten=True)-check_array_api_input_and_values-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=0.1,svd_solver='full',whiten=True)-check_array_api_get_precision-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=2,svd_solver='full')-check_array_api_get_precision-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_array_api_compliance[PCA(n_components=2,svd_solver='full',whiten=True)-check_array_api_get_precision-array_api_strict <1.8
   - decomposition/tests/test_pca.py::test_pca_mle_array_api_compliance[PCA(n_components='mle',svd_solver='full')-check_array_api_get_precision-array_api_strict <1.8
-  - decomposition/tests/test_pca.py::test_pca_mle_array_api_compliance[PCA(n_components='mle',svd_solver='full',whiten=True)-check_array_api_get_precision-array_api_strict <1.8
 
   # Case with no weights is through oneDAL, while uninformative weights
   # are through scikit-learn, so comparison might not match due to
