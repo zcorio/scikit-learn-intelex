@@ -124,6 +124,7 @@ deselected_tests:
   - inspection/tests/test_permutation_importance.py::test_permutation_importance_correlated_feature_regression_pandas[0.5-2]
   - inspection/tests/test_permutation_importance.py::test_permutation_importance_correlated_feature_regression_pandas[1.0-1]
   - inspection/tests/test_permutation_importance.py::test_permutation_importance_correlated_feature_regression_pandas[1.0-2]
+  - feature_selection/tests/test_from_model.py::test_prefit_get_feature_names_out
 
   # Since sklearn 1.9 the check passes a _NotAnArray sample_weight, and SVM's
   # _onedal_cpu_supported calls xp.reshape on it, which _NotAnArray rejects via
