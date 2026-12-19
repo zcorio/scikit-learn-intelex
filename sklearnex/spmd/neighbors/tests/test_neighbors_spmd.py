@@ -97,10 +97,13 @@ def test_knncls_spmd_gold(dataframe, queue):
     batch_dists, batch_indcs = batch_model.kneighbors(X_test)
     spmd_result = spmd_model.predict(local_dpt_X_test)
     batch_result = batch_model.predict(X_test)
+    spmd_proba = spmd_model.predict_proba(local_dpt_X_test)
+    batch_proba = batch_model.predict_proba(X_test)
 
     _spmd_assert_allclose(spmd_indcs, batch_indcs)
     _spmd_assert_allclose(spmd_dists, batch_dists)
     _spmd_assert_allclose(spmd_result, batch_result)
+    _spmd_assert_allclose(spmd_proba, batch_proba)
 
 
 @pytest.mark.skipif(
@@ -162,12 +165,15 @@ def test_knncls_spmd_synthetic(
     # Configure array_api_dispatch for spmd estimator
     with config_context(array_api_dispatch=True):
         spmd_result = spmd_model.predict(local_dpt_X_test)
+        spmd_proba = spmd_model.predict_proba(local_dpt_X_test)
     batch_result = batch_model.predict(X_test)
+    batch_proba = batch_model.predict_proba(X_test)
 
     tol = 1e-4
     if dtype == np.float64:
         _spmd_assert_allclose(spmd_indcs, batch_indcs)
         _spmd_assert_allclose(spmd_dists, batch_dists, rtol=tol, atol=tol)
+        _spmd_assert_allclose(spmd_proba, batch_proba, rtol=tol, atol=tol)
     _spmd_assert_allclose(spmd_result, batch_result)
 
 
@@ -209,6 +215,9 @@ def test_knncls_spmd_partial_classes(dataframe, queue):
     _assert_spmd_classes_equal(spmd_model.classes_, batch_model.classes_)
     _spmd_assert_allclose(
         spmd_model.predict(local_dpt_X_test), batch_model.predict(X_test)
+    )
+    _spmd_assert_allclose(
+        spmd_model.predict_proba(local_dpt_X_test), batch_model.predict_proba(X_test)
     )
 
 
