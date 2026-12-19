@@ -732,7 +732,6 @@ Classification
        - ``algorithm`` != `'brute'`
        - ``weights`` = `'callable'`
        - ``metric`` not in [`'euclidean'`, `'manhattan'`, `'minkowski'`, `'chebyshev'`, `'cosine'`]
-       - ``predict_proba`` method not supported
      - Only dense data is supported.
      - Number of classes must be at least 2.
    * - :obj:`sklearn.linear_model.LogisticRegression`

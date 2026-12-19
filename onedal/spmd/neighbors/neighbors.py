@@ -57,9 +57,6 @@ class KNeighborsClassifier(KNeighborsClassifier_Batch):
         responses = from_table(result.responses, like=X)
         return responses[:, 0]
 
-    def predict_proba(self, X, queue=None):
-        raise NotImplementedError("predict_proba not supported in distributed mode.")
-
     def kneighbors(self, X=None, n_neighbors=None, return_distance=True, queue=None):
         if queue is None:
             queue = getattr(self, "spmd_queue_", None)
